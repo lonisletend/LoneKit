@@ -74,7 +74,7 @@ export default {
     },
     support: {
       intro: {
-        line1: "This project is currently maintained entirely in personal spare time as an open-source project powered by passion.",
+        line1: "This project is currently maintained entirely in personal spare time.",
         line2: "In the future, ads embedded in tool pages will not be used as a profit model or income source.",
         line3: "If it helps you and you are willing to support its continued development, I would be very grateful.",
         line4: "Sponsorship only supports server, infrastructure, and development costs, and does not provide any feature privileges or extra services.",

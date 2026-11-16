@@ -170,7 +170,7 @@ If it saves you 5 minutes a day, spend that time with family, with yourself, and
 
 ## Support the project
 
-This project is maintained entirely in personal spare time — open source, powered by passion. Ads will never be embedded in tool pages as a revenue model.
+This project is maintained entirely in personal spare time. Ads will never be embedded in tool pages as a revenue model.
 
 If it helps you and you would like to support its continued development, I would be very grateful. Sponsorship only covers server, infrastructure and development costs; it grants **no feature privileges or extra services**. All features stay free and identical for everyone.
 
