@@ -1,5 +1,13 @@
 export default [
   {
+    date: '2026.11.30',
+    version: 'v1.1.5',
+    releaseLink: 'https://github.com/lonisletend/LoneKit/releases/tag/app-v1.1.5',
+    fixed: [
+      '修复 macOS 客户端自动更新时校验失败、提示更新失败的问题。此前升级 1.1.4 未成功的用户，本次可直接更新到该版本。',
+    ],
+  },
+  {
     date: '2026.11.11',
     version: 'v1.1.4',
     releaseLink: 'https://github.com/lonisletend/LoneKit/releases/tag/app-v1.1.4',

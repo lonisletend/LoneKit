@@ -1,5 +1,13 @@
 export default [
   {
+    date: '2026.11.30',
+    version: 'v1.1.5',
+    releaseLink: 'https://github.com/lonisletend/LoneKit/releases/tag/app-v1.1.5',
+    fixed: [
+      'Fixed macOS clients rejecting the downloaded update with a verification error. Users whose upgrade to 1.1.4 failed can now update straight to this version.',
+    ],
+  },
+  {
     date: '2026.11.11',
     version: 'v1.1.4',
     releaseLink: 'https://github.com/lonisletend/LoneKit/releases/tag/app-v1.1.4',

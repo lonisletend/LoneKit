@@ -15,7 +15,31 @@ on:
       - 'scripts/**'
 
 jobs:
+  # Refuse to rebuild a version that is already released. Re-running the matrix
+  # overwrites the release assets but Tauri merges the existing latest.json, so
+  # the manifest can keep a stale signature while the artifact is replaced.
+  # Clients then download the new binary and fail signature verification.
+  guard:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ensure version is not already published
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          PUBLISHED=$(gh api "repos/${GITHUB_REPOSITORY}/releases" --paginate \
+            --jq ".[] | select((.draft | not) and .tag_name == \"app-v${VERSION}\") | .tag_name" | head -n 1)
+          if [ -n "$PUBLISHED" ]; then
+            echo "::error::app-v${VERSION} is already published. Bump the version before pushing to main."
+            exit 1
+          fi
+          echo "app-v${VERSION} is not published yet, proceeding."
+
   publish-tauri:
+    needs: guard
     permissions:
       contents: write
     strategy:
